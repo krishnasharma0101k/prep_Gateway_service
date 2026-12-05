@@ -31,6 +31,7 @@ app.get("/", (req, res) => {
     res.send("hello from gateway")
 })
 
+app.use("/api/auth/internal", (req, res) => res.status(404).json({ message: "Not found" }))
 app.use("/api/auth", proxy(process.env.AUTH_SEVRICE_URL))
 app.use("/api/resume",isAuth, proxyWithHeader(process.env.RESUME_SEVRICE_URL))
 app.use("/api/interview",isAuth, proxyWithHeader(process.env.INTERVIEW_SEVRICE_URL))
